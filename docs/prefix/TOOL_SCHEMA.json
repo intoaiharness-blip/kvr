@@ -1,0 +1,52 @@
+{
+  "$comment": "Place at docs/prefix/TOOL_SCHEMA.json. Immutable prefix tier 2: the exact tools an agent may call during a run. Editing this file mid-run invalidates the prefix and any cache-reuse comparison.",
+  "version": "1.0.0",
+  "owner": "@<handle>",
+  "tools": [
+    {
+      "name": "read_file",
+      "purpose": "read a repository file",
+      "mutating": false,
+      "constraints": ["no files outside the repository root", "no .env or credential files"]
+    },
+    {
+      "name": "search_repository",
+      "purpose": "search text across tracked files",
+      "mutating": false,
+      "constraints": ["read-only"]
+    },
+    {
+      "name": "run_command",
+      "purpose": "run a declared verification or build command",
+      "mutating": false,
+      "constraints": [
+        "commands must appear in AGENTS.md or the issue",
+        "no network installs without owner approval",
+        "quote all inputs; never eval untrusted text"
+      ]
+    },
+    {
+      "name": "write_file",
+      "purpose": "create or edit files inside the declared scope",
+      "mutating": true,
+      "constraints": [
+        "path must be inside files_in_scope",
+        "never write .env, keys, or docs/releases/ manifests",
+        "never edit GOVERNANCE.md or AGENTS.md inside a task"
+      ]
+    }
+  ],
+  "forbidden": [
+    "git push (any remote)",
+    "any command that writes to main",
+    "reading or printing secrets",
+    "installing packages without approval",
+    "network calls to unapproved hosts"
+  ],
+  "credential_scope": {
+    "note": "Record what the credentials could reach at run time, not just their names.",
+    "entries": [
+      { "name": "<credential label>", "reach": "<repositories/environments/data it can touch>", "least_privilege_confirmed": false }
+    ]
+  }
+}
