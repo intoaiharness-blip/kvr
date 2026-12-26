@@ -1,0 +1,17 @@
+# Place at docs/blackboard/deltas/DELTA-<yyyy-mm-dd>-<id>.yaml
+# Append-only. One file per verified task result. No chain-of-thought, no full file dumps.
+delta_id: DELTA-<yyyy-mm-dd>-<id>
+task_id: ISSUE-<n>
+agent_role: "<explorer|builder|verifier>"
+hypothesis: "<what you believed before the work, in one sentence>"
+files_touched:
+  - "<path>"
+patch_ref: "commit <sha>"      # a diff or commit reference, never a full file dump
+verification_command: "<the command>"
+verification_result: "<e.g. 3 passed, exit 0>"
+evidence_link: "docs/agent-runs/RUN-<yyyy-mm-dd>-<id>.md"
+confidence: "<high|medium|low>"
+unresolved:
+  - "<open question, or [] if none>"
+created_at: <yyyy-mm-ddThh:mm:ssZ>
+expires_at: <yyyy-mm-dd>        # deltas are compacted or summarised after this date

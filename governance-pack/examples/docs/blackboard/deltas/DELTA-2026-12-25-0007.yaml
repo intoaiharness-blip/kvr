@@ -1,0 +1,16 @@
+delta_id: DELTA-2026-12-25-0007
+task_id: ISSUE-42
+agent_role: "builder"
+hypothesis: "the readiness probe needs an explicit timeout, or a slow database hangs the endpoint"
+files_touched:
+  - "src/app.py"
+  - "tests/test_health.py"
+patch_ref: "commit a37d31f956abd28ce3803eccd11ab79cdd7fb68e"
+verification_command: "pytest tests/test_health.py -q"
+verification_result: "2 passed, exit 0"
+evidence_link: "docs/agent-runs/RUN-2026-12-25-a1b2.md"
+confidence: "high"
+unresolved:
+  - "no test for a slow (rather than absent) database"
+created_at: 2026-12-25T10:05:00Z
+expires_at: 2027-03-25

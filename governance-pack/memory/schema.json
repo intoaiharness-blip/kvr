@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/governance/memory-entry.schema.json",
+  "title": "Memory entry (vendor-neutral)",
+  "description": "One memory-layer entry. The repository is the source of truth; this entry is an index that must be joinable to a commit, a run record, or a human decision.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "scope",
+    "text",
+    "source_artifact",
+    "evidence_level",
+    "created_at",
+    "expires_at",
+    "owner",
+    "trust_label"
+  ],
+  "properties": {
+    "id": { "type": "string", "minLength": 3 },
+    "scope": { "enum": ["project", "user", "session", "agent"] },
+    "text": { "type": "string", "minLength": 1, "maxLength": 2000 },
+    "source_artifact": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Path to the committed artifact this memory summarises (ADR, run record, delta, code file)."
+    },
+    "commit_sha": { "type": "string", "pattern": "^[0-9a-f]{7,40}$" },
+    "run_id": { "type": "string", "pattern": "^RUN-[0-9]{4}-[0-9]{2}-[0-9]{2}-[a-z0-9]+$" },
+    "evidence_level": { "type": "integer", "minimum": 0, "maximum": 5 },
+    "created_at": { "type": "string", "format": "date-time" },
+    "expires_at": { "type": "string", "format": "date" },
+    "owner": { "type": "string", "minLength": 1, "description": "Who is accountable for this entry." },
+    "trust_label": { "enum": ["verified", "unverified", "human-decision"] },
+    "supersedes": { "type": "string" },
+    "superseded_by": { "type": "string" },
+    "deleted": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["by", "at", "reason"],
+      "properties": {
+        "by": { "type": "string" },
+        "at": { "type": "string", "format": "date-time" },
+        "reason": { "type": "string" }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "description": "A durable entry must be joinable: commit_sha or run_id is required for project and agent scopes.",
+      "if": { "properties": { "scope": { "enum": ["project", "agent"] } }, "required": ["scope"] },
+      "then": { "anyOf": [{ "required": ["commit_sha"] }, { "required": ["run_id"] }] }
+    },
+    {
+      "description": "An unverified entry may not claim a human decision.",
+      "if": { "properties": { "trust_label": { "const": "human-decision" } }, "required": ["trust_label"] },
+      "then": { "properties": { "evidence_level": { "minimum": 1 } } }
+    }
+  ]
+}

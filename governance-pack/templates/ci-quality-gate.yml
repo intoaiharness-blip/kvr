@@ -1,0 +1,123 @@
+# Place at .github/workflows/ci.yml
+# Actions below are pre-pinned to full SHAs (checkout v4, setup-python v5, resolved
+# 2026-12-25 — re-resolve with `gh api repos/actions/checkout/git/ref/tags/v4 --jq .object.sha`
+# when you upgrade; validate_pack.py fails an installed workflow that is not SHA-pinned).
+# Replace every step marked REPLACE: those fail closed on purpose, so a template that was
+# never adapted cannot report green. Keep job names stable: they are the required-check
+# contexts. Verified: no event data is interpolated into run: blocks.
+
+name: ci
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint-and-test:
+    name: lint-and-test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262   # v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065   # v5
+        with:
+          python-version: "3.12"
+      - name: install (locked)   # REPLACE with the project's locked install, or delete this step
+        run: |
+          echo "::error::REPLACE: install dependencies from the committed lockfile (e.g. pip install requires + --require-hashes, npm ci, uv sync --frozen), then delete this echo and exit 1"
+          exit 1
+      - name: config validate
+        run: |
+          python3 -m json.tool memory/schema.json > /dev/null
+          python3 -m json.tool docs/prefix/TOOL_SCHEMA.json > /dev/null
+          python3 -m json.tool governance-pack/manifest.json > /dev/null
+          python3 -m json.tool governance-pack/templates/ruleset-main.json > /dev/null
+      - name: lint and type   # REPLACE with the project's linter/type checker in --check mode
+        run: |
+          echo "::error::REPLACE: run the project linter/type checker here in check-only mode (no auto-fix), then delete this echo and exit 1"
+          exit 1
+      - name: unit tests
+        # The pack ships with every adopter, so its negative-control suite is a real default command.
+        run: python3 -m unittest discover -s governance-pack/scripts -p 'test_*.py'
+      - name: build   # REPLACE with the project's build, or delete this step if there is no build
+        run: |
+          echo "::error::REPLACE: add the project build command here, or delete this step deliberately and say why in GOVERNANCE.md"
+          exit 1
+      - name: secrets scan   # REPLACE: install a pinned scanner into RUNNER_TEMP, verify its checksum, then run it
+        run: |
+          echo "::error::REPLACE: install a pinned secret scanner (e.g. gitleaks at a full SHA with a verified checksum in RUNNER_TEMP — never pipe a download to a shell) and run it as a blocking step"
+          exit 1
+      - name: summary
+        if: always()
+        run: |
+          {
+            echo "## CI evidence"
+            echo "- commit: $GITHUB_SHA"
+            echo "- ref: $GITHUB_REF"
+            echo "- result: ${{ job.status }}"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  provenance:
+    name: provenance
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    needs: lint-and-test
+    if: github.event_name == 'pull_request'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262   # v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065   # v5
+        with:
+          python-version: "3.12"
+      - name: provenance gate
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          # Event data is passed through env, quoted, never interpolated into the script text.
+          # No docs-only bypass: every change ships a run record (AGENTS.md §5), class 1 included.
+          python3 governance-pack/scripts/provenance_gate.py \
+            --root . \
+            --pr "$PR_NUMBER" \
+            --commit-sha "$HEAD_SHA"
+      - name: prompt register
+        run: python3 governance-pack/scripts/check_prompt_index.py --root .
+
+  orchestration:
+    name: orchestration
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    needs: lint-and-test
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262   # v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065   # v5
+        with:
+          python-version: "3.12"
+      - name: validate deltas and leases
+        run: |
+          python3 governance-pack/scripts/validate_pack.py --root governance-pack
+          python3 governance-pack/scripts/check_blackboard.py --root .
+          python3 governance-pack/scripts/check_doc_paths.py --root governance-pack
+
+# Notes for the owner:
+# 1. A required check is never skipped by a path filter. Optional jobs may be filtered; required ones may not.
+# 2. On a private Free repository every run draws on the $12/month included compute: keep the matrix small,
+#    cancel superseded runs (concurrency above), and move heavy scans to a weekly schedule.
+# 3. Never add continue-on-error to a blocking security or provenance step, and never append a
+#    failure-swallowing fallback to a check command. The pack validator scans for both.
+# 4. There is no --allow-missing-record bypass: if a change truly has no run record, that is a
+#    finding to fix, not a flag to pass.

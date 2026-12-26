@@ -1,0 +1,10 @@
+lease_id: LEASE-ISSUE-42-1
+task_id: ISSUE-42
+dedupe_key: "42:a37d31f956abd28ce3803eccd11ab79cdd7fb68e:readiness-endpoint"
+owner: "@example-owner"
+agent: "session-a1b2"
+started_at: 2026-12-25T09:58:00Z
+expires_at: 2026-12-27T09:58:00Z
+heartbeat_at: 2026-12-25T10:05:00Z
+released_at: 2026-12-25T10:20:00Z
+release_reason: completed

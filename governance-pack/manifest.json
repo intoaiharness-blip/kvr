@@ -1,0 +1,327 @@
+{
+  "pack": "universal-github-governance",
+  "version": "1.7.1",
+  "owner_profile": "zero-budget-nontechnical",
+  "lifecycle": "0-to-shipment-ready",
+  "specification": "PROMPT HARNESS \u2014 UNIVERSAL GITHUB GOVERNANCE SKILLS, v1.2",
+  "join_key": "commit_sha",
+  "risk_classes": {
+    "1": "low: docs, comments, formatting, test-only",
+    "2": "moderate: behaviour, dependencies, CI, templates, prompts",
+    "3": "high: auth, secrets, personal data, migrations, release config, rulesets, governance files"
+  },
+  "provenance_questions": {
+    "Q1": "requester",
+    "Q2": "agent action log",
+    "Q3": "model and prompt version",
+    "Q4": "merge approver",
+    "Q5": "release artifact and build",
+    "Q6": "capability at run time, including credential scope"
+  },
+  "orchestration_controls": [
+    "immutable_prefix",
+    "adaptive_concurrency_by_backend_tier",
+    "blackboard_state_deltas",
+    "deterministic_verification",
+    "task_leases",
+    "memory_contract_with_expiry"
+  ],
+  "free_tier_truth": {
+    "verified_on": "2026-12-25",
+    "canonical": "00-governance-kernel/references/free-tier-truth-table.md",
+    "included_compute_usd_per_month_free": 12,
+    "public_repo_standard_runners_unmetered": true,
+    "rulesets_available_public_free": true,
+    "rulesets_available_private_personal_free": false,
+    "protected_branches_available_private_personal_free": false,
+    "secret_scanning_public_free": true,
+    "secret_scanning_private_free": false,
+    "code_scanning_public_free": true,
+    "code_scanning_private_personal_free": false,
+    "dependabot_alerts_free": true,
+    "deployment_protection_rules_free_private": false,
+    "log_retention_default_verified": false
+  },
+  "sandbox_matrix": {
+    "repository_read": {
+      "available": "inspect the baseline",
+      "fallback": "human pastes the baseline",
+      "max_level": 1
+    },
+    "shell": {
+      "available": "run checks and capture exit codes",
+      "fallback": "human runs and pastes output",
+      "max_level": 2
+    },
+    "file_write": {
+      "available": "create artifacts directly",
+      "fallback": "fenced blocks with exact paths",
+      "max_level": 2
+    },
+    "network": {
+      "available": "verify versions and plan limits",
+      "fallback": "mark claims unverified and name the URL",
+      "max_level": 1
+    },
+    "ci_access": {
+      "available": "read run status and logs",
+      "fallback": "human pastes run URL and result",
+      "max_level": 3
+    },
+    "cache_metrics": {
+      "available": "record hit ratio",
+      "fallback": "cache_reuse: unverified",
+      "max_level": null
+    },
+    "memory_layer": {
+      "available": "scoped memory with expiry",
+      "fallback": "repository-native memory",
+      "max_level": null
+    },
+    "parallel_slots": {
+      "available": "lease-bounded parallelism by tier",
+      "fallback": "N = 1",
+      "max_level": null
+    }
+  },
+  "skills": [
+    {
+      "id": "00-governance-kernel",
+      "path": "00-governance-kernel/SKILL.md",
+      "triggers": [
+        "project start",
+        "governance review"
+      ],
+      "requires": [],
+      "free_tier": "full"
+    },
+    {
+      "id": "01-agent-ready-engineering-culture",
+      "path": "01-agent-ready-engineering-culture/SKILL.md",
+      "triggers": [
+        "first week",
+        "repeated agent mistake"
+      ],
+      "requires": [
+        "00-governance-kernel"
+      ],
+      "free_tier": "full"
+    },
+    {
+      "id": "02-repository-setup-for-agents",
+      "path": "02-repository-setup-for-agents/SKILL.md",
+      "triggers": [
+        "new repository",
+        "adoption"
+      ],
+      "requires": [
+        "00-governance-kernel",
+        "01-agent-ready-engineering-culture"
+      ],
+      "free_tier": "full"
+    },
+    {
+      "id": "03-issues-agents-can-solve",
+      "path": "03-issues-agents-can-solve/SKILL.md",
+      "triggers": [
+        "new request",
+        "vague task"
+      ],
+      "requires": [
+        "00-governance-kernel",
+        "02-repository-setup-for-agents"
+      ],
+      "free_tier": "full"
+    },
+    {
+      "id": "04-branches-and-integration",
+      "path": "04-branches-and-integration/SKILL.md",
+      "triggers": [
+        "starting work",
+        "integration conflict"
+      ],
+      "requires": [
+        "03-issues-agents-can-solve"
+      ],
+      "free_tier": "full"
+    },
+    {
+      "id": "05-pull-requests-as-collaboration",
+      "path": "05-pull-requests-as-collaboration/SKILL.md",
+      "triggers": [
+        "opening a PR",
+        "missing evidence"
+      ],
+      "requires": [
+        "03-issues-agents-can-solve",
+        "04-branches-and-integration"
+      ],
+      "free_tier": "full"
+    },
+    {
+      "id": "06-github-actions-quality-gate",
+      "path": "06-github-actions-quality-gate/SKILL.md",
+      "triggers": [
+        "adding a workflow",
+        "flaky or slow CI"
+      ],
+      "requires": [
+        "02-repository-setup-for-agents",
+        "05-pull-requests-as-collaboration"
+      ],
+      "free_tier": "partial"
+    },
+    {
+      "id": "07-branch-protection-merge-gate",
+      "path": "07-branch-protection-merge-gate/SKILL.md",
+      "triggers": [
+        "protecting main",
+        "a bypass"
+      ],
+      "requires": [
+        "06-github-actions-quality-gate"
+      ],
+      "free_tier": "partial"
+    },
+    {
+      "id": "08-ai-coding-agents-in-the-loop",
+      "path": "08-ai-coding-agents-in-the-loop/SKILL.md",
+      "triggers": [
+        "delegating to an agent",
+        "agent report"
+      ],
+      "requires": [
+        "02-repository-setup-for-agents",
+        "03-issues-agents-can-solve"
+      ],
+      "free_tier": "full"
+    },
+    {
+      "id": "09-github-agentic-workflows",
+      "path": "09-github-agentic-workflows/SKILL.md",
+      "triggers": [
+        "automating triage or docs",
+        "agent-triggered workflow"
+      ],
+      "requires": [
+        "06-github-actions-quality-gate",
+        "08-ai-coding-agents-in-the-loop"
+      ],
+      "free_tier": "partial"
+    },
+    {
+      "id": "10-reviewing-ai-generated-code",
+      "path": "10-reviewing-ai-generated-code/SKILL.md",
+      "triggers": [
+        "reviewing an agent diff",
+        "plausible but wrong"
+      ],
+      "requires": [
+        "05-pull-requests-as-collaboration",
+        "08-ai-coding-agents-in-the-loop"
+      ],
+      "free_tier": "full"
+    },
+    {
+      "id": "11-code-review-human-discipline",
+      "path": "11-code-review-human-discipline/SKILL.md",
+      "triggers": [
+        "approving a merge",
+        "class 3 sign-off"
+      ],
+      "requires": [
+        "10-reviewing-ai-generated-code"
+      ],
+      "free_tier": "full"
+    },
+    {
+      "id": "12-security-secrets-and-guardrails",
+      "path": "12-security-secrets-and-guardrails/SKILL.md",
+      "triggers": [
+        "auth or data work",
+        "secret leak",
+        "credentials to an agent"
+      ],
+      "requires": [
+        "00-governance-kernel",
+        "08-ai-coding-agents-in-the-loop"
+      ],
+      "free_tier": "partial"
+    },
+    {
+      "id": "13-running-the-project-day-to-day",
+      "path": "13-running-the-project-day-to-day/SKILL.md",
+      "triggers": [
+        "daily start",
+        "weekly review",
+        "status report"
+      ],
+      "requires": [
+        "07-branch-protection-merge-gate",
+        "16-evidence-retention-and-attribution"
+      ],
+      "free_tier": "full"
+    },
+    {
+      "id": "14-measuring-and-improving-the-workflow",
+      "path": "14-measuring-and-improving-the-workflow/SKILL.md",
+      "triggers": [
+        "monthly review",
+        "a metric in a decision"
+      ],
+      "requires": [
+        "13-running-the-project-day-to-day",
+        "16-evidence-retention-and-attribution"
+      ],
+      "free_tier": "full"
+    },
+    {
+      "id": "15-free-tier-and-sandbox-adaptation",
+      "path": "15-free-tier-and-sandbox-adaptation/SKILL.md",
+      "triggers": [
+        "plan or provider change",
+        "unenforceable control"
+      ],
+      "requires": [
+        "00-governance-kernel"
+      ],
+      "free_tier": "full"
+    },
+    {
+      "id": "16-evidence-retention-and-attribution",
+      "path": "16-evidence-retention-and-attribution/SKILL.md",
+      "triggers": [
+        "first run record",
+        "any release",
+        "audit question",
+        "provider switch"
+      ],
+      "requires": [
+        "05-pull-requests-as-collaboration",
+        "08-ai-coding-agents-in-the-loop"
+      ],
+      "free_tier": "full"
+    },
+    {
+      "id": "17-memory-and-orchestration",
+      "path": "17-memory-and-orchestration/SKILL.md",
+      "triggers": [
+        "multi-agent work",
+        "memory layer",
+        "rate limits",
+        "duplicate work"
+      ],
+      "requires": [
+        "00-governance-kernel",
+        "02-repository-setup-for-agents",
+        "08-ai-coding-agents-in-the-loop"
+      ],
+      "free_tier": "partial"
+    }
+  ],
+  "license": "MIT",
+  "license_files": [
+    "governance-pack/LICENSE",
+    "LICENSE"
+  ]
+}
