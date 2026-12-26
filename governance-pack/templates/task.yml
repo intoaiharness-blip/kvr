@@ -1,0 +1,98 @@
+# Place at .github/ISSUE_TEMPLATE/task.yml
+name: Task
+description: A bounded, verifiable unit of work an agent can complete in one pass.
+title: "<type>: <short imperative summary>"
+labels: ["state:ready"]
+body:
+  - type: input
+    id: requester
+    attributes:
+      label: Requester (Q1)
+      description: GitHub handle of the person asking. This is copied into the run record.
+      placeholder: "@owner"
+    validations:
+      required: true
+  - type: input
+    id: request_reference
+    attributes:
+      label: Request reference (Q1)
+      description: Where the request was made — issue number, message date, email subject.
+      placeholder: "#12 / chat 2026-12-25"
+    validations:
+      required: true
+  - type: textarea
+    id: verbatim
+    attributes:
+      label: The request, in the requester's own words
+      description: Paste it. Do not summarise here; the paraphrase goes in the next field.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Restated outcome
+      description: One paragraph. The requester confirms this sentence before work starts.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance_criteria
+    attributes:
+      label: Acceptance criteria (binary)
+      description: One per line. Format — Given <state>, when <action>, then <observable result>.
+      placeholder: |
+        AC-1: Given no cached data, when /health is called, then it returns 200 within 500ms.
+        AC-2: Given the database is down, when /health is called, then it returns 503 and logs once.
+    validations:
+      required: true
+  - type: textarea
+    id: non_goals
+    attributes:
+      label: Non-goals
+      description: At least one thing an agent might plausibly do that is out of scope.
+    validations:
+      required: true
+  - type: input
+    id: files_in_scope
+    attributes:
+      label: Files in scope
+      description: Paths or folders an agent may change. Everything else is read-only.
+      placeholder: "src/app.py, tests/test_health.py"
+    validations:
+      required: true
+  - type: input
+    id: verification
+    attributes:
+      label: Verification command
+      description: The command a non-author can run to prove this is done.
+      placeholder: "pytest tests/test_health.py -q"
+    validations:
+      required: true
+  - type: dropdown
+    id: risk_class
+    attributes:
+      label: Risk class
+      options: ["1 — low", "2 — moderate", "3 — high"]
+    validations:
+      required: true
+  - type: input
+    id: prompt_version
+    attributes:
+      label: Prompt version
+      description: Path in prompts/ (see prompts/PROMPT_INDEX.md). Required when an agent will do the work.
+      placeholder: "prompts/2026-12/impl-0001.md"
+    validations:
+      required: false
+  - type: dropdown
+    id: evidence_required
+    attributes:
+      label: Evidence level required
+      options: ["2 — local execution", "3 — CI verification", "4 — independent review"]
+    validations:
+      required: true
+  - type: input
+    id: links
+    attributes:
+      label: Links (optional)
+      description: ADR, design note, screenshot, related issues.
+    validations:
+      required: false

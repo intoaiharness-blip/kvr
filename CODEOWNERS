@@ -1,0 +1,21 @@
+# Repository owner: @intoaiharness-blip
+# The last matching pattern wins.
+
+*                       @intoaiharness-blip
+
+# Governance and evidence: the Owner always reviews.
+/GOVERNANCE.md          @intoaiharness-blip
+/AGENTS.md              @intoaiharness-blip
+/SCOPE.md               @intoaiharness-blip
+/governance-pack/       @intoaiharness-blip
+/.github/               @intoaiharness-blip
+/prompts/               @intoaiharness-blip
+/docs/decisions/        @intoaiharness-blip
+/docs/releases/         @intoaiharness-blip
+/docs/evidence/         @intoaiharness-blip
+/docs/prefix/           @intoaiharness-blip
+/memory/                @intoaiharness-blip
+
+# Application code: the acting maintainer may review once one exists.
+/src/                   @intoaiharness-blip
+/tests/                 @intoaiharness-blip

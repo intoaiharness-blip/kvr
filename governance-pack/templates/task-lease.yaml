@@ -1,0 +1,13 @@
+# Place at docs/blackboard/leases/LEASE-<task-id>-<n>.yaml
+# A live lease is a veto on a second session starting the same task.
+# Release is an annotation, never a deletion.
+lease_id: LEASE-<task-id>-<n>
+task_id: ISSUE-<n>
+dedupe_key: "<issue_id>:<base_commit_sha>:<task_slug>"   # must be unique among active leases
+owner: "@<handle>"                 # the accountable human
+agent: "session-<short-id>"        # the session doing the work
+started_at: <yyyy-mm-ddThh:mm:ssZ>
+expires_at: <yyyy-mm-ddThh:mm:ssZ>
+heartbeat_at: <yyyy-mm-ddThh:mm:ssZ>
+released_at: null
+release_reason: null               # completed | verified-failure | expired

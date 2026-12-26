@@ -1,0 +1,21 @@
+# Place at CODEOWNERS (repository root) or .github/CODEOWNERS.
+# Replace @OWNER with the real handle. Broadest pattern first is ignored: the LAST matching pattern wins.
+
+*                       @OWNER
+
+# Governance and evidence: the Owner always reviews.
+/GOVERNANCE.md          @OWNER
+/AGENTS.md              @OWNER
+/SCOPE.md               @OWNER
+/governance-pack/       @OWNER
+/.github/               @OWNER
+/prompts/               @OWNER
+/docs/decisions/        @OWNER
+/docs/releases/         @OWNER
+/docs/evidence/         @OWNER
+/docs/prefix/           @OWNER
+/memory/                @OWNER
+
+# Application code: the acting maintainer may review once one exists.
+/src/                   @OWNER
+/tests/                 @OWNER
